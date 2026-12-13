@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  FONTANA NOIR — tokens                                              */
+/*  Base Brass: negro carbón + blanco hueso + gris malva.              */
+/*  Acento: oro del logo (usado con mesura).                           */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-ink: #0b0a09;
+  --color-coal: #121010;
+  --color-smoke: #1b1816;
+  --color-ash: #2b2724;
+  --color-espresso: #241b17;
+  --color-bone: #f3eee6;
+  --color-paper: #e8e1d5;
+  --color-sand: #c8b69d;
+  --color-mauve: #9d9391;
+  --color-cream: #efe7d8;
+  --color-muted: #8e867c;
+  --color-gold: #c9a24c;
+  --color-gold-hi: #efd28a;
+  --color-gold-lo: #8d6627;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-imbue), "Times New Roman", serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-aurore), cursive;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-cream);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+  body {
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+  img {
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+}
+
+@layer components {
+  /* Display: Imbue con óptica de titular (alto contraste) */
+  .display {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" 100;
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+  }
+  /* Titular de sección estilo Brass: versalitas, aire, sobrio */
+  .caps-title {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" 60;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.05;
+  }
+  .label {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-weight: 500;
+  }
+  .script {
+    font-family: var(--font-script);
+    line-height: 1.55;
+  }
+
+  /* Botón rectangular Brass */
+  .btn-box {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-width: 13rem;
+    height: 3.1rem;
+    padding: 0 1.6rem;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    overflow: hidden;
+    isolation: isolate;
+    transition: color 0.5s var(--ease-out-expo);
+  }
+  .btn-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.55s var(--ease-out-expo);
+  }
+  .btn-box:hover::before {
+    transform: scaleY(1);
+  }
+  .btn-box .btn-txt {
+    display: inline-block;
+    position: relative;
+  }
+
+  .btn-solid {
+    background: var(--color-bone);
+    color: var(--color-ink);
+  }
+  .btn-solid::before {
+    background: var(--color-gold);
+  }
+  .btn-mauve {
+    background: color-mix(in oklab, var(--color-mauve) 80%, transparent);
+    color: #fff;
+  }
+  .btn-mauve::before {
+    background: var(--color-ink);
+  }
+  .btn-ghost {
+    border: 1px solid color-mix(in oklab, var(--color-cream) 35%, transparent);
+    color: var(--color-cream);
+  }
+  .btn-ghost::before {
+    background: var(--color-cream);
+  }
+  .btn-ghost:hover {
+    color: var(--color-ink);
+  }
+  .btn-dark {
+    background: var(--color-ink);
+    color: var(--color-bone);
+  }
+  .btn-dark::before {
+    background: var(--color-gold-lo);
+  }
+
+  /* Enlace con subrayado que se dibuja */
+  .link-line {
+    position: relative;
+    display: inline-block;
+  }
+  .link-line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  .link-line:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Texto dorado del logo */
+  .gold-text {
+    background: linear-gradient(100deg, var(--color-gold-lo) 0%, var(--color-gold-hi) 45%, var(--color-gold) 60%, var(--color-gold-lo) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Máscara para revelar líneas */
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+  .line-mask > span {
+    display: block;
+    will-change: transform;
+  }
+
+  /* Grano de película sutil */
+  .grain {
+    pointer-events: none;
+    position: fixed;
+    inset: -50%;
+    z-index: 90;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    animation: grain 0.9s steps(4) infinite;
+  }
+
+  /* Ticket con borde dentado (carta) */
+  .ticket {
+    --tooth: 7px;
+    background: var(--color-bone);
+    -webkit-mask:
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) 51% repeat-x,
+      conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(var(--tooth) * 2) 51% repeat-x;
+    mask:
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) 51% repeat-x,
+      conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(var(--tooth) * 2) 51% repeat-x;
+  }
+
+  /* Campos de formulario minimal */
+  .field {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid color-mix(in oklab, var(--color-ink) 25%, transparent);
+    padding: 0.85rem 0 0.7rem;
+    font-size: 1rem;
+    color: var(--color-ink);
+    outline: none;
+    border-radius: 0;
+    transition: border-color 0.4s;
+    appearance: none;
+  }
+  .field:focus {
+    border-color: var(--color-ink);
+  }
+  .field::placeholder {
+    color: color-mix(in oklab, var(--color-ink) 45%, transparent);
+  }
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-2%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes scrollcue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+
+@keyframes ticketIn {
+  from { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain { animation: none; }
+}
